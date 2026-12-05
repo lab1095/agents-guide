@@ -99,13 +99,6 @@ h1 em { font-style: italic; color: var(--lilac); }
 .card.extra { background: transparent; color: var(--night-text); box-shadow: inset 0 0 0 1px var(--night-rule); }
 .card.extra p { color: var(--night-muted); }
 .card.extra .pill { color: var(--night-text); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--night-rule); }
-@media (min-width: 561px) {
-  .card.extra { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 22px; padding: 20px 28px; }
-  .card.extra .glyph { flex: none; width: 72px; height: 72px; margin: 0; }
-  .card.extra .pill { display: none; }
-  .card.extra h3 { margin: 0; font-size: 26px; white-space: nowrap; }
-  .card.extra p { margin: 0; flex: 1; }
-}
 
 /* ---------- Light steps ---------- */
 .wrap { display: grid; grid-template-columns: 230px minmax(0, 860px); gap: clamp(40px, 6vw, 88px); padding-top: 72px; padding-bottom: 120px; }
@@ -319,7 +312,7 @@ footer a { color: var(--night-muted); }
     <div>
       <p class="kicker"><span class="pill">LAB1095 Agents · Guia</span></p>
       <h1>Conecte o seu trabalho ao seu <em>bot</em>.</h1>
-      <p class="lead">E&#8209;mail, agenda, Drive, Slack e WhatsApp. Seis passos, uns dez minutos. O seu bot passa a ler, resumir e preparar respostas para você, e nada sai sem o seu ok.</p>
+      <p class="lead">E&#8209;mail, agenda, Drive, Slack e WhatsApp. Cinco passos, uns dez minutos. O seu bot passa a ler, resumir e preparar respostas para você, e nada sai sem o seu ok.</p>
       <div class="ctas">
         <a class="cta" href="#conta">Começar <svg class="ico"><use href="#i-down"/></svg></a>
       </div>
@@ -348,7 +341,7 @@ footer a { color: var(--night-muted); }
 
   <section class="overview wide" aria-label="Visão geral">
     <div class="head">
-      <h2>O caminho, em seis passos</h2>
+      <h2>O caminho, em cinco passos</h2>
       <p>Clique num passo para ir direto a ele. Marque <b style="color:inherit">Feito</b> no fim de cada um: a página lembra onde você parou.</p>
     </div>
     <div class="grid">
@@ -356,8 +349,7 @@ footer a { color: var(--night-muted); }
       <a class="card" href="#plugin" data-card="plugin" style="--c:var(--sky)"><div class="glyph" data-bot="squircle" data-acc="plug" data-on="var(--sky)"></div><span class="pill">Passo 2 · 1 min</span><h3>Adicione o plugin</h3><p>Add, Connect e Add skills.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
       <a class="card" href="#login" data-card="login" style="--c:var(--green)"><div class="glyph" data-bot="tablet" data-acc="envelope" data-on="var(--green)"></div><span class="pill">Passo 3 · 3 min</span><h3>Faça login nos apps</h3><p>Gmail, Agenda, Drive e Slack.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
       <a class="card" href="#whatsapp" data-card="whatsapp" style="--c:var(--pink)"><div class="glyph" data-bot="teardrop" data-acc="phone" data-on="var(--pink)"></div><span class="pill">Passo 4 · 3 min</span><h3>WhatsApp</h3><p>Escaneie o QR code com o celular.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#teste" data-card="teste" style="--c:var(--salmon)"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><span class="pill">Passo 5 · 1 min</span><h3>Teste</h3><p>Pergunte algo ao seu bot.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#rotinas" data-card="rotinas" style="--c:var(--mustard)"><div class="glyph" data-bot="wedge" data-acc="clock" data-on="var(--mustard)"></div><span class="pill">Passo 6 · 2 min</span><h3>Rotinas</h3><p>O bot trabalha sozinho todo dia.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
+      <a class="card" href="#teste" data-card="teste" style="--c:var(--salmon)"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><span class="pill">Passo 5 · 2 min</span><h3>Comece a usar</h3><p>Primeira varredura e rotinas diárias.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
       <a class="card extra" href="#ajuda" style="--c:var(--stone)"><div class="glyph" data-bot="blob" data-fill="var(--night-text)" data-eyes="var(--night)"></div><span class="pill">Ajuda</span><h3>Se algo der errado</h3><p>As dúvidas mais comuns, resolvidas.</p><span class="go">Ver respostas <svg class="ico"><use href="#i-down"/></svg></span></a>
     </div>
   </section>
@@ -371,11 +363,10 @@ footer a { color: var(--night-muted); }
       <li><a href="#plugin" data-step="plugin" data-mini="squircle" style="--c:var(--sky)" title="Adicione o plugin"><span class="mini"></span>Adicione o plugin</a></li>
       <li><a href="#login" data-step="login" data-mini="tablet" style="--c:var(--green)" title="Faça login nos apps"><span class="mini"></span>Faça login nos apps</a></li>
       <li><a href="#whatsapp" data-step="whatsapp" data-mini="teardrop" style="--c:var(--pink)" title="WhatsApp"><span class="mini"></span>WhatsApp</a></li>
-      <li><a href="#teste" data-step="teste" data-mini="cloud" style="--c:var(--salmon)" title="Teste"><span class="mini"></span>Teste</a></li>
-      <li><a href="#rotinas" data-step="rotinas" data-mini="wedge" style="--c:var(--mustard)" title="Rotinas"><span class="mini"></span>Rotinas</a></li>
+      <li><a href="#teste" data-step="teste" data-mini="cloud" style="--c:var(--salmon)" title="Comece a usar"><span class="mini"></span>Comece a usar</a></li>
     </ol>
     <div class="bar"><span></span></div>
-    <p class="ptext"><span id="count">0</span> de 6 feitos</p>
+    <p class="ptext"><span id="count">0</span> de 5 feitos</p>
     <button class="reset" type="button">Recomeçar</button>
   </nav>
 
@@ -497,32 +488,22 @@ footer a { color: var(--night-muted); }
     </section>
 
     <section class="step view" id="teste" style="--c:var(--salmon)">
-      <div class="stephead"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><div><span class="pill">Passo 5 · 1 min</span><h2>Teste com o seu bot</h2></div><div class="shape-bg" data-shape="cloud"></div></div>
+      <div class="stephead"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><div><span class="pill">Passo 5 · 2 min</span><h2>Coloque o bot para trabalhar</h2></div><div class="shape-bg" data-shape="cloud"></div></div>
       <div class="stepbody">
-        <p>Abra o chat do seu bot e mande, por exemplo:</p>
-        <div class="copy"><span>Quantos e-mails não lidos eu tenho, qual é o meu próximo compromisso, qual foi o último arquivo que editei no Drive e três canais do Slack do LAB1095?</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
-        <div class="copy"><span>Leia as minhas 3 conversas mais recentes do WhatsApp e me dê um resumo.</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
-        <p>Deu certo quando o bot responde com os seus dados:</p>
-        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-teste.jpg" aria-label="Vídeo: a pergunta de teste e a resposta do bot"><source src="media/v-teste.mp4" type="video/mp4"></video></figure>
-        <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="teste" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="teste" hidden>Desmarcar este passo</button>
-      </div>
-    </section>
-
-    <section class="step view" id="rotinas" style="--c:var(--mustard)">
-      <div class="stephead"><div class="glyph" data-bot="wedge" data-acc="clock" data-on="var(--mustard)"></div><div><span class="pill">Passo 6 · 2 min</span><h2>Deixe o bot trabalhar sozinho</h2></div><div class="shape-bg" data-shape="wedge"></div></div>
-      <div class="stepbody">
-        <p>Com rotinas, o bot olha o seu e-mail, agenda, Slack e WhatsApp todo dia útil e avisa no chat o que precisa de você, com rascunhos de resposta. Ele não envia nada sem o seu ok.</p>
+        <p>Uma mensagem faz duas coisas: o bot olha agora o seu e-mail, agenda, Slack e WhatsApp, e cria duas rotinas para repetir isso todo dia útil. Ele não envia nada sem o seu ok.</p>
         <p>Mande isto no chat do seu bot:</p>
-        <div class="copy"><span class="multi">Quero que você seja meu assistente proativo. Crie duas rotinas, de segunda a sexta, no fuso de São Paulo, com o resultado aqui no chat:
+        <div class="copy"><span class="multi">Quero que você seja meu assistente proativo.
 
-1. Varredura da manhã, às 8h15: veja minha agenda do dia e meus e-mails, Slack e WhatsApp das últimas 24 horas. Liste o que precisa da minha resposta ou ação, do mais urgente ao menos urgente, com um rascunho de resposta para cada item.
+Agora: veja minha agenda de hoje e meus e-mails, Slack e WhatsApp das últimas 24 horas. Liste o que precisa da minha resposta ou ação, do mais urgente ao menos urgente, com um rascunho de resposta para cada item.
 
+Depois, crie duas rotinas de segunda a sexta, no fuso de São Paulo, com o resultado aqui no chat:
+1. Varredura da manhã, às 8h15: a mesma varredura acima.
 2. Fechamento do dia, às 17h45: o que ficou pendente hoje, o que eu prometi e ainda não fiz, e a agenda de amanhã com o que preparar.
 
 Regras: nunca envie, encaminhe, responda ou apague nada sem o meu OK. No WhatsApp, leia só a prévia na lista de conversas, sem abrir as não lidas. Se não houver nada importante, diga isso em uma linha.</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
-        <p>O bot cria as duas rotinas e confirma no chat. Se aparecer um cartão pedindo aprovação, clique em <b>Approve</b>.</p>
+        <p>Deu certo quando o bot responde com os seus dados de verdade e confirma as duas rotinas. Se aparecer um cartão pedindo aprovação, clique em <b>Approve</b>.</p>
         <div class="note"><svg class="ico"><use href="#i-info"/></svg><p><b>Quer mudar?</b> É só pedir no chat: outro horário, outro dia, ou uma rotina nova, como “toda sexta às 16h, um resumo da semana”.</p></div>
-        <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="rotinas" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, concluir</span><span class="t2">Concluir</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="rotinas" hidden>Desmarcar este passo</button>
+        <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="teste" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, concluir</span><span class="t2">Concluir</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="teste" hidden>Desmarcar este passo</button>
       </div>
     </section>
 
