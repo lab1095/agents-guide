@@ -27,6 +27,10 @@
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--lilac); color: var(--ink); }
+:focus-visible { outline: 2.5px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
+.open, .done, .cta, .back { transition: background .15s, color .15s, transform .1s, box-shadow .15s; }
 a { color: inherit; }
 b, strong { font-weight: 600; color: var(--ink); }
 code { font: 500 .86em var(--mono); background: var(--sunk); padding: .12em .4em; border-radius: 5px; white-space: nowrap; }
@@ -132,8 +136,9 @@ nav.steps a.ok .mini .eyes { opacity: 1; }
 details.box { border: 1px solid var(--rule); border-radius: 18px; background: var(--surface); margin: 0 0 16px; }
 details.box > summary { list-style: none; cursor: pointer; padding: 16px 20px; font-weight: 500; display: flex; align-items: center; gap: 12px; }
 details.box > summary::-webkit-details-marker { display: none; }
-details.box > summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; margin-left: 8px; }
-details.box[open] > summary::after { content: "–"; }
+details.box > summary::after, .faq summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--sunk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317171A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat; transition: transform .25s cubic-bezier(.3,1.3,.5,1), background-color .15s; }
+details.box[open] > summary::after, .faq details[open] summary::after { transform: rotate(180deg); }
+details.box > summary:hover::after, .faq summary:hover::after { background-color: var(--rule); }
 details.box > summary .pill { margin-left: auto; }
 details.box .inner { padding: 0 20px 20px; color: var(--muted); }
 details.box ol, details.box ul { padding-left: 20px; margin: 0 0 12px; } details.box li { margin-bottom: 6px; }
@@ -158,10 +163,16 @@ h4 .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink);
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; align-items: start; }
 .pair .media { margin: 0; }
 
-.copy { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--rule); background: var(--surface); border-radius: 16px; padding: 10px 10px 10px 18px; margin: 6px 0 10px; color: var(--ink); }
+.copy { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--rule); background: var(--surface); border-radius: 16px; padding: 12px 12px 12px 20px; margin: 6px 0 12px; color: var(--ink); line-height: 1.55; }
+.copy:has(.multi) { flex-direction: column; align-items: stretch; padding: 20px 20px 14px; }
+.copy:has(.multi) .btn { align-self: flex-end; }
 .copy span { min-width: 0; }
 .copy span.multi { white-space: pre-line; }
-.btn { font: 500 16px var(--body); border-radius: 999px; cursor: pointer; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 14px; white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; }
+.btn { font: 500 16px var(--body); border-radius: 999px; cursor: pointer; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 14px; white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; flex: none; transition: border-color .15s, background .15s, color .15s, transform .1s; }
+.btn:active, .open:active, .cta:active { transform: scale(.97); }
+.btn .lbl { display: grid; } .btn .lbl > span { grid-area: 1 / 1; } .btn .lbl > span + span, .btn.copied .lbl > span:first-child { visibility: hidden; } .btn.copied .lbl > span + span { visibility: visible; }
+.btn .i2 { display: none; } .btn.copied .i1 { display: none; } .btn.copied .i2 { display: block; stroke-width: 2.4; }
+.btn.copied { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn:hover { border-color: var(--ink); }
 .btn .ico { width: 16px; height: 16px; }
 .done { padding: 14px 24px 14px 14px; font-size: 17px; margin-top: 10px; background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
@@ -188,11 +199,10 @@ h4 .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink);
 .faqhead h2 { font: 400 48px/1.02 var(--display); margin: 0; }
 .faq { border-top: 1px solid var(--rule); }
 .faq details { border-bottom: 1px solid var(--rule); }
-.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 500; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: color .15s; }
+.faq summary:hover { color: #000; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; }
-.faq details[open] summary::after { content: "–"; }
-.faq details p { margin: -6px 0 18px; color: var(--muted); }
+.faq details p { margin: -4px 46px 20px 0; color: var(--muted); }
 
 footer.night { padding-top: 34px; padding-bottom: 40px; }
 footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--night-muted); }
@@ -260,6 +270,10 @@ footer a { color: var(--night-muted); }
   .stephead h2 { font-size: 34px; }
   .overview h2 { font-size: 42px; }
   .pair { grid-template-columns: 1fr; }
+  .stephead .shape-bg { width: 130px; height: 130px; right: -30px; bottom: -48px; opacity: .1; }
+  .view { scroll-margin-top: 96px; }
+  .copy { flex-direction: column; align-items: stretch; padding: 16px 16px 12px; }
+  .copy .btn { align-self: flex-end; }
   .top .right span { display: none; }
 }
 @media (max-width: 560px) {
@@ -304,8 +318,8 @@ footer a { color: var(--night-muted); }
   <section class="hero wide">
     <div>
       <p class="kicker"><span class="pill">LAB1095 Agents · Guia</span></p>
-      <h1>Conecte o seu e&#8209;mail, agenda, Drive e Slack ao seu <em>bot</em>.</h1>
-      <p class="lead">Seis passos, uns dez minutos. Você faz uma vez e o seu bot passa a ler, resumir e preparar respostas com os seus dados de trabalho. Só você vê, e nada sai sem o seu ok.</p>
+      <h1>Conecte o seu trabalho ao seu <em>bot</em>.</h1>
+      <p class="lead">E&#8209;mail, agenda, Drive, Slack e WhatsApp. Seis passos, uns dez minutos. O seu bot passa a ler, resumir e preparar respostas para você, e nada sai sem o seu ok.</p>
       <div class="ctas">
         <a class="cta" href="#conta">Começar <svg class="ico"><use href="#i-down"/></svg></a>
       </div>
@@ -380,7 +394,6 @@ footer a { color: var(--night-muted); }
         <p>Abra <code>agents.lab1095.dev</code> no Chrome ou no Safari. A página leva direto para o login do Google. Entre com o seu e-mail <b>@lab1095.com.br</b>. Na primeira vez, a sua conta é criada sozinha.</p>
         <div class="pair">
           <figure class="media"><img src="media/login-google.png" alt="Login do Google"></figure>
-          <figure class="media"><img src="media/home-s.png" alt="Tela inicial com Connect apps"></figure>
         </div>
         <div class="warn"><svg class="ico"><use href="#i-alert"/></svg><div><b>Não clique em Create account</b> na tela do Google. Ele cria uma conta Google nova, não a do LAB1095 Agents.</div></div>
         <details class="box">
@@ -408,7 +421,7 @@ footer a { color: var(--night-muted); }
           <li>clique no botão preto <b>Connect</b>;</li>
           <li>logo abaixo, em <b>Skills</b>, clique em <b>Add skills</b>. O botão vira <b>Remove skills</b>.</li>
         </ul>
-        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-plugin.jpg" aria-label="Vídeo: Connect apps, busca por LAB1095, Add, Connect e Add skills"><source src="media/v-plugin.mp4" type="video/mp4"></video></figure>
+        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-plugin.jpg" aria-label="Vídeo: busca por LAB1095, Add, Connect e Add skills"><source src="media/v-plugin.mp4" type="video/mp4"></video></figure>
         <div class="warn"><svg class="ico"><use href="#i-alert"/></svg><div><b>Deixe Install for organization desmarcado.</b> Marcado, a empresa inteira usaria o login de uma pessoa só.</div></div>
         <div class="note"><svg class="ico"><use href="#i-info"/></svg><p><b>Por que o Add skills?</b> O <b>Connect</b> liga só os apps. As skills ensinam o bot a usá-los do jeito da LAB1095, e o Rakazo só as adiciona com esse clique.</p></div>
         <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="plugin" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="plugin" hidden>Desmarcar este passo</button>
@@ -531,7 +544,7 @@ Regras: nunca envie, encaminhe, responda ou apague nada sem o meu OK. No WhatsAp
           <li>Em <b>Browse</b>, busque pelo nome da skill.</li>
           <li>Clique em <b>Add</b>.</li>
         </ul>
-        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-extra.jpg" aria-label="Vídeo: menu da conta, Skills, busca por LAB1095 e Add no LAB1095 Design System"><source src="media/v-extra.mp4" type="video/mp4"></video></figure>
+        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-extra.jpg" aria-label="Vídeo: Skills, busca por LAB1095 e Add no LAB1095 Design System"><source src="media/v-extra.mp4" type="video/mp4"></video></figure>
         <div class="note"><svg class="ico"><use href="#i-info"/></svg><p><b>Comece pela <code>LAB1095 Design System</code>.</b> Com ela, o bot cria apresentações, documentos e posts com a identidade visual da LAB1095. Busque por <code>LAB1095</code> para ver todas as skills da empresa.</p></div>
       </div>
     </section>
@@ -662,11 +675,13 @@ document.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-undo]').forEach(b => b.addEventListener('click', () => { state.delete(b.dataset.undo); render(); }));
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => step(-1)));
 document.querySelector('.reset').addEventListener('click', () => { state.clear(); render(); show('conta'); });
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  const label = b.lastChild;
-  await navigator.clipboard.writeText(b.previousElementSibling.textContent.trim());
-  label.textContent = 'Copiado'; setTimeout(() => (label.textContent = 'Copiar'), 1500);
-}));
+document.querySelectorAll('[data-copy]').forEach(b => {
+  b.innerHTML = '<svg class="ico i1"><use href="#i-copy"/></svg><svg class="ico i2" viewBox="0 0 12 12"><use href="#i-check"/></svg><span class="lbl"><span>Copiar</span><span>Copiado</span></span>';
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(b.previousElementSibling.textContent.trim());
+    b.classList.add('copied'); clearTimeout(b.t); b.t = setTimeout(() => b.classList.remove('copied'), 1600);
+  });
+});
 {
   const h = location.hash.slice(1);
   if (!show(h, { push: false })) show(localStorage.getItem(KEY + '-cur') || order.find(s => !state.has(s)) || 'conta', { scroll: false, push: false });
