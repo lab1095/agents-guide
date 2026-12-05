@@ -423,11 +423,12 @@ footer a { color: var(--night-muted); }
       <div class="stephead"><div class="glyph" data-bot="teardrop" data-acc="phone" data-on="var(--pink)"></div><div><span class="pill">Passo 4 · 3 min</span><h2>Conecte o WhatsApp</h2></div><div class="shape-bg" data-shape="teardrop"></div></div>
       <div class="stepbody">
         <p>O seu bot abre o WhatsApp Web no computador dele, como mais um aparelho seu. Esse computador fica no seu espaço <b>Personal</b>, que só você acessa. Faça isso só no Personal, nunca num espaço do time.</p>
-        <h4><span class="num">1</span>Peça ao bot para abrir o WhatsApp Web</h4>
-        <div class="copy"><span>Abra o WhatsApp Web (web.whatsapp.com) no seu computador e pare na tela do QR code. Não faça mais nada.</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
-        <h4><span class="num">2</span>Abra a tela do computador do bot</h4>
-        <p>Clique no nome do bot, no topo da conversa. No painel da direita, clique na miniatura embaixo de <b>Computer</b>. Abre a tela do computador do bot, com o QR code do WhatsApp.</p>
-        <figure class="wa" role="img" aria-label="Animação: a tela do computador do bot mostra o QR code, o celular escaneia e o WhatsApp conecta">
+        <h4><span class="num">1</span>Deixe o celular pronto</h4>
+        <p>No WhatsApp do celular: <b>Configurações</b> (iPhone) ou <b>⋮</b> (Android) → <b>Dispositivos conectados</b> → <b>Conectar dispositivo</b>. O leitor de QR code abre. Deixe aberto.</p>
+        <h4><span class="num">2</span>Peça o QR code ao bot</h4>
+        <p>Abra a conversa com o bot no computador e mande:</p>
+        <div class="copy"><span>Abra o WhatsApp Web (web.whatsapp.com) no seu computador e me mande um print da tela do QR code agora. Depois não clique em mais nada.</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
+        <figure class="wa" role="img" aria-label="Animação: o bot mostra o QR code do WhatsApp Web, o celular escaneia e o WhatsApp conecta">
           <svg viewBox="0 0 720 400">
             <rect width="720" height="400" rx="22" fill="#FBE9F1"/>
             <g transform="translate(44 44)">
@@ -465,9 +466,8 @@ footer a { color: var(--night-muted); }
             <svg x="452" y="296" width="76" height="76"><g data-bot="teardrop" data-fill="var(--pink)" data-eyes="var(--ink)" data-float></g></svg>
           </svg>
         </figure>
-        <h4><span class="num">3</span>Escaneie com o celular</h4>
-        <p>No WhatsApp do celular: <b>Configurações</b> (iPhone) ou <b>⋮</b> (Android) → <b>Dispositivos conectados</b> → <b>Conectar dispositivo</b>. Use o leitor do próprio WhatsApp, não a câmera.</p>
-        <p>O QR code expirou? Clique em <b>Take control</b>, no topo da tela do computador, e recarregue. Ou peça ao bot: “recarregue o QR code do WhatsApp”.</p>
+        <h4><span class="num">3</span>Escaneie o print</h4>
+        <p>Assim que o print chegar, aponte o celular para ele. O QR code muda a cada 20 segundos, então não espere. Expirou? Peça: “mande um novo print do QR code”.</p>
         <div class="note"><svg class="ico"><use href="#i-info"/></svg><p><b>Bom saber.</b> Abra o WhatsApp no celular pelo menos a cada 14 dias, senão ele desconecta o computador do bot. Não use para mensagens em massa: o número pode ser bloqueado.</p></div>
         <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="whatsapp" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="whatsapp" hidden>Desmarcar este passo</button>
       </div>
@@ -522,7 +522,8 @@ footer a { color: var(--night-muted); }
       <details><summary>Ficou tudo duplicado.</summary><p>Você tinha os apps adicionados à mão. Em <b>Manage MCP servers</b>, apague os que <b>não</b> começam com <code>lab1095-workspace:</code>.</p></details>
       <details><summary>Removi o plugin, mas ele ainda aparece como Added.</summary><p>O <b>Remove</b> tira só os apps. Abra o plugin e clique também em <b>Remove skills</b>.</p></details>
       <details><summary>Criei uma conta no Rakazo Cloud por engano.</summary><p>Ignore essa conta. Abra <code>agents.lab1095.dev</code> no navegador e entre com o Google. É só ali que estão o seu bot e as conexões da LAB1095.</p></details>
-      <details><summary>O QR code do WhatsApp não funciona.</summary><p>Peça ao bot para entrar com número de telefone em vez de QR code. Ele mostra um código de 8 letras. No celular: <b>Dispositivos conectados</b> → <b>Conectar dispositivo</b> → <b>Conectar com número de telefone</b>.</p></details>
+      <details><summary>O QR code do WhatsApp não funciona.</summary><p>Escaneie direto da tela do bot, que está sempre atualizada. Clique no nome do bot, no topo da conversa. No painel da direita, clique na miniatura embaixo de <b>Computer</b>. O QR code sumiu? Clique em <b>Take control</b> e recarregue a página.</p></details>
+      <details><summary>Só tenho o celular. Como escaneio o QR code?</summary><p>Use um código em vez do QR code. Peça ao bot: “Abra o WhatsApp Web, clique em Conectar com número de telefone, digite +55 e o meu número com DDD, e me mande o código de 8 caracteres.” Confira que o número está certo. No celular: <b>Dispositivos conectados</b> → <b>Conectar dispositivo</b> → <b>Conectar com número de telefone</b>, e digite o código logo.</p></details>
     </div>
   </main>
 </div>
