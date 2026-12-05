@@ -61,6 +61,7 @@ code { font: 500 .86em var(--mono); background: var(--sunk); padding: .12em .4em
 .bot .body { transform-box: fill-box; transform-origin: 50% 100%; }
 .bot .eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 6s infinite; animation-delay: var(--d, 0s); }
 .bot .happy { display: none; }
+.bot .halo * { stroke: var(--h); stroke-width: 16px; stroke-linejoin: round; stroke-linecap: round; }
 .bot.joy .eyes { display: none; }
 .bot.joy .happy { display: inline; }
 .bot.joy .body, .bot.joy .acc { animation: hop .7s cubic-bezier(.3,1.6,.5,1) 1; }
@@ -604,8 +605,10 @@ function botSVG(d) {
   let crew = '';
   if (d.acc === 'crew') crew = `<g transform="translate(-64 122) scale(.5)">${body('hex', INK, on)}</g><g transform="translate(176 122) scale(.5)">${body('cloud', INK, on)}</g>`;
   const acc = ACC[d.acc] ? ACC[d.acc](on || '#fff').replaceAll(INK, d.ink || INK) : '';
+  // Glyph mode: a card-coloured outline under the prop separates it from the ink body.
+  const halo = acc && on ? `<g class="halo" style="--h:${on}">${ACC[d.acc](on).replaceAll(INK, on)}</g>` : '';
   const cls = ['bot', d.float !== undefined ? 'float' : '', d.joy !== undefined ? 'joy' : ''].join(' ');
-  return `<svg class="${cls}" viewBox="-40 -80 310 330" aria-hidden="true" style="--d:${(Math.random()*-6).toFixed(2)}s">${crew}${body(d.bot, fill, eyes)}<g class="acc">${acc}</g></svg>`;
+  return `<svg class="${cls}" viewBox="-40 -80 310 330" aria-hidden="true" style="--d:${(Math.random()*-6).toFixed(2)}s">${crew}${body(d.bot, fill, eyes)}<g class="acc">${halo}${acc}</g></svg>`;
 }
 document.querySelectorAll('[data-bot]').forEach(el => {
   const html = botSVG(el.dataset);
