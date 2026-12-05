@@ -80,7 +80,7 @@ h1 em { font-style: italic; color: var(--lilac); }
 .overview .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 26px; }
 .overview h2 { font: 400 54px/1 var(--display); margin: 0; color: var(--night-text); }
 .overview .head p { color: #BDBBC2; margin: 0; max-width: 420px; font-size: 18px; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .card { position: relative; display: flex; flex-direction: column; min-height: 330px; padding: 28px; border-radius: 26px; background: var(--c); color: var(--ink); text-decoration: none; transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
 .card:hover { transform: translateY(-4px) rotate(-.4deg); }
 .card .glyph { width: 92px; height: 92px; margin: -6px 0 0 -6px; }
@@ -191,6 +191,10 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
 footer a { color: var(--night-muted); }
 
 
+.open { display: inline-flex; align-items: center; gap: 10px; margin: 2px 0 18px; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; }
+.open:hover { background: #000; }
+.open .ico { width: 18px; height: 18px; }
+.faq a, .stepbody li a { font-weight: 600; text-underline-offset: 3px; }
 /* One step at a time */
 .view { display: none; }
 .view.active { display: block; animation: viewin .4s cubic-bezier(.2,.8,.3,1); }
@@ -278,6 +282,7 @@ footer a { color: var(--night-muted); }
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
     <symbol id="i-check" viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></symbol>
   </defs>
 </svg>
@@ -292,7 +297,7 @@ footer a { color: var(--night-muted); }
     <div>
       <p class="kicker"><span class="pill">LAB1095 Agents · Guia</span></p>
       <h1>Conecte o seu e&#8209;mail, agenda, Drive e Slack ao seu <em>bot</em>.</h1>
-      <p class="lead">Sete passos, uns dez minutos. Você faz uma vez e o seu bot passa a ler, resumir e preparar respostas com os seus dados de trabalho. Só você vê, e nada sai sem o seu ok.</p>
+      <p class="lead">Cinco passos, uns oito minutos. Você faz uma vez e o seu bot passa a ler, resumir e preparar respostas com os seus dados de trabalho. Só você vê, e nada sai sem o seu ok.</p>
       <div class="ctas">
         <a class="cta" href="#conta">Começar <svg class="ico"><use href="#i-down"/></svg></a>
       </div>
@@ -321,17 +326,15 @@ footer a { color: var(--night-muted); }
 
   <section class="overview wide" aria-label="Visão geral">
     <div class="head">
-      <h2>O caminho, em sete passos</h2>
+      <h2>O caminho, em cinco passos</h2>
       <p>Clique num passo para ir direto a ele. Marque <b style="color:inherit">Feito</b> no fim de cada um: a página lembra onde você parou.</p>
     </div>
     <div class="grid">
       <a class="card" href="#conta" data-card="conta" style="--c:var(--lilac)"><div class="glyph" data-bot="hex" data-acc="badge" data-on="var(--lilac)"></div><span class="pill">Passo 1 · 1 min</span><h3>Entre na sua conta</h3><p>Login com o Google da LAB1095.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#plugin" data-card="plugin" style="--c:var(--sky)"><div class="glyph" data-bot="squircle" data-acc="plug" data-on="var(--sky)"></div><span class="pill">Passo 2 · 1 min</span><h3>Adicione o plugin</h3><p>Busque LAB1095 e clique em Add.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
+      <a class="card" href="#plugin" data-card="plugin" style="--c:var(--sky)"><div class="glyph" data-bot="squircle" data-acc="plug" data-on="var(--sky)"></div><span class="pill">Passo 2 · 1 min</span><h3>Adicione o plugin</h3><p>Add, Connect e Add skills.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
       <a class="card" href="#login" data-card="login" style="--c:var(--green)"><div class="glyph" data-bot="tablet" data-acc="envelope" data-on="var(--green)"></div><span class="pill">Passo 3 · 3 min</span><h3>Faça login nos apps</h3><p>Gmail, Agenda, Drive e Slack.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#skills" data-card="skills" style="--c:var(--mustard)"><div class="glyph" data-bot="wedge" data-acc="cap" data-on="var(--mustard)"></div><span class="pill">Passo 4 · 10 s</span><h3>Adicione as skills</h3><p>Um clique que muita gente esquece.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#bots" data-card="bots" style="--c:var(--mint)"><div class="glyph" data-bot="pebble" data-acc="crew" data-on="var(--mint)"></div><span class="pill">Passo 5 · 1 min</span><h3>Libere para os bots</h3><p>De No bots para All bots.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#whatsapp" data-card="whatsapp" style="--c:var(--pink)"><div class="glyph" data-bot="teardrop" data-acc="phone" data-on="var(--pink)"></div><span class="pill">Passo 6 · 3 min</span><h3>WhatsApp</h3><p>Escaneie o QR code com o celular.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
-      <a class="card" href="#teste" data-card="teste" style="--c:var(--salmon)"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><span class="pill">Passo 7 · 1 min</span><h3>Teste</h3><p>Pergunte algo ao seu bot.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
+      <a class="card" href="#whatsapp" data-card="whatsapp" style="--c:var(--pink)"><div class="glyph" data-bot="teardrop" data-acc="phone" data-on="var(--pink)"></div><span class="pill">Passo 4 · 3 min</span><h3>WhatsApp</h3><p>Escaneie o QR code com o celular.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
+      <a class="card" href="#teste" data-card="teste" style="--c:var(--salmon)"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><span class="pill">Passo 5 · 1 min</span><h3>Teste</h3><p>Pergunte algo ao seu bot.</p><span class="go">Ver passo <svg class="ico"><use href="#i-down"/></svg></span></a>
       <a class="card extra" href="#ajuda" style="--c:var(--stone)"><div class="glyph" data-bot="blob" data-fill="var(--night-text)" data-eyes="var(--night)"></div><span class="pill">Ajuda</span><h3>Se algo der errado</h3><p>As dúvidas mais comuns, resolvidas.</p><span class="go">Ver respostas <svg class="ico"><use href="#i-down"/></svg></span></a>
     </div>
   </section>
@@ -344,13 +347,11 @@ footer a { color: var(--night-muted); }
       <li><a href="#conta" data-step="conta" data-mini="hex" style="--c:var(--lilac)" title="Entre na sua conta"><span class="mini"></span>Entre na sua conta</a></li>
       <li><a href="#plugin" data-step="plugin" data-mini="squircle" style="--c:var(--sky)" title="Adicione o plugin"><span class="mini"></span>Adicione o plugin</a></li>
       <li><a href="#login" data-step="login" data-mini="tablet" style="--c:var(--green)" title="Faça login nos apps"><span class="mini"></span>Faça login nos apps</a></li>
-      <li><a href="#skills" data-step="skills" data-mini="wedge" style="--c:var(--mustard)" title="Adicione as skills"><span class="mini"></span>Adicione as skills</a></li>
-      <li><a href="#bots" data-step="bots" data-mini="pebble" style="--c:var(--mint)" title="Libere para os bots"><span class="mini"></span>Libere para os bots</a></li>
       <li><a href="#whatsapp" data-step="whatsapp" data-mini="teardrop" style="--c:var(--pink)" title="WhatsApp"><span class="mini"></span>WhatsApp</a></li>
       <li><a href="#teste" data-step="teste" data-mini="cloud" style="--c:var(--salmon)" title="Teste"><span class="mini"></span>Teste</a></li>
     </ol>
     <div class="bar"><span></span></div>
-    <p class="ptext"><span id="count">0</span> de 7 feitos</p>
+    <p class="ptext"><span id="count">0</span> de 5 feitos</p>
     <button class="reset" type="button">Recomeçar</button>
   </nav>
 
@@ -365,6 +366,7 @@ footer a { color: var(--night-muted); }
             <p>As telas do Rakazo estão em inglês. Os botões aparecem aqui em <b>negrito</b>, exatamente como na tela.</p>
           </div>
         </div>
+        <a class="open" href="https://agents.lab1095.dev" target="_blank" rel="noopener">Abrir o LAB1095 Agents <svg class="ico"><use href="#i-out"/></svg></a>
         <p>Abra <code>agents.lab1095.dev</code> no Chrome ou no Safari. A página leva direto para o login do Google. Entre com o seu e-mail <b>@lab1095.com.br</b>. Na primeira vez, a sua conta é criada sozinha.</p>
         <div class="pair">
           <figure class="media"><img src="media/login-google.png" alt="Login do Google"></figure>
@@ -390,10 +392,15 @@ footer a { color: var(--night-muted); }
     <section class="step view" id="plugin" style="--c:var(--sky)">
       <div class="stephead"><div class="glyph" data-bot="squircle" data-acc="plug" data-on="var(--sky)"></div><div><span class="pill">Passo 2 · 1 min</span><h2>Adicione o plugin LAB1095 Workspace</h2></div><div class="shape-bg" data-shape="squircle"></div></div>
       <div class="stepbody">
-        <p>Clique em <b>Connect apps</b>, no canto inferior esquerdo. Na busca, digite <code>LAB1095</code> e clique em <b>Add</b> na linha <b>LAB1095 Workspace</b>.</p>
-        <p>Na página que abre, clique no botão preto <b>Connect</b>.</p>
-        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-plugin.jpg" aria-label="Vídeo: Connect apps, busca por LAB1095, Add e Connect"><source src="media/v-plugin.mp4" type="video/mp4"></video></figure>
+        <a class="open" href="https://agents.lab1095.dev/app?integrations" target="_blank" rel="noopener">Abrir o Connect apps <svg class="ico"><use href="#i-out"/></svg></a>
+        <p>Na busca, digite <code>LAB1095</code> e clique em <b>Add</b> na linha <b>LAB1095 Workspace</b>. Na página que abre:</p>
+        <ul>
+          <li>clique no botão preto <b>Connect</b>;</li>
+          <li>logo abaixo, em <b>Skills</b>, clique em <b>Add skills</b>. O botão vira <b>Remove skills</b>.</li>
+        </ul>
+        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-plugin.jpg" aria-label="Vídeo: Connect apps, busca por LAB1095, Add, Connect e Add skills"><source src="media/v-plugin.mp4" type="video/mp4"></video></figure>
         <div class="warn"><svg class="ico"><use href="#i-alert"/></svg><div><b>Deixe Install for organization desmarcado.</b> Marcado, a empresa inteira usaria o login de uma pessoa só.</div></div>
+        <div class="note"><svg class="ico"><use href="#i-info"/></svg><p><b>Por que o Add skills?</b> O <b>Connect</b> liga só os apps. As skills ensinam o bot a usá-los do jeito da LAB1095, e o Rakazo só as adiciona com esse clique.</p></div>
         <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="plugin" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="plugin" hidden>Desmarcar este passo</button>
       </div>
     </section>
@@ -412,28 +419,8 @@ footer a { color: var(--night-muted); }
       </div>
     </section>
 
-    <section class="step view" id="skills" style="--c:var(--mustard)">
-      <div class="stephead"><div class="glyph" data-bot="wedge" data-acc="cap" data-on="var(--mustard)"></div><div><span class="pill">Passo 4 · 10 s</span><h2>Clique em Add skills</h2></div><div class="shape-bg" data-shape="wedge"></div></div>
-      <div class="stepbody">
-        <p>Na mesma página, em <b>Skills</b>, clique em <b>Add skills</b>. O botão vira <b>Remove skills</b>.</p>
-        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-skills.jpg" aria-label="Vídeo: clique em Add skills, que vira Remove skills"><source src="media/v-skills.mp4" type="video/mp4"></video></figure>
-        <div class="note"><svg class="ico"><use href="#i-info"/></svg><p><b>Por que esse clique a mais?</b> O <b>Connect</b> liga só os apps. As skills são as instruções que ensinam o bot a usar esses apps do jeito da LAB1095, e o Rakazo só as adiciona com esse clique. Vale para todo plugin com skills.</p></div>
-        <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="skills" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="skills" hidden>Desmarcar este passo</button>
-      </div>
-    </section>
-
-    <section class="step view" id="bots" style="--c:var(--mint)">
-      <div class="stephead"><div class="glyph" data-bot="pebble" data-acc="crew" data-on="var(--mint)"></div><div><span class="pill">Passo 5 · 1 min</span><h2>Libere os apps para os seus bots</h2></div><div class="shape-bg" data-shape="pebble"></div></div>
-      <div class="stepbody">
-        <p>Os apps entram desligados, em <b>No bots</b>. Volte para a janela <b>Integrations</b>, clique no <b>+</b> e escolha <b>Manage MCP servers</b>.</p>
-        <p>Em cada um dos quatro apps, clique em <b>No bots</b> e marque <b>All bots</b>.</p>
-        <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-bots.jpg" aria-label="Vídeo: Manage MCP servers e a troca de No bots para All bots"><source src="media/v-bots.mp4" type="video/mp4"></video></figure>
-        <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="bots" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="bots" hidden>Desmarcar este passo</button>
-      </div>
-    </section>
-
     <section class="step view" id="whatsapp" style="--c:var(--pink)">
-      <div class="stephead"><div class="glyph" data-bot="teardrop" data-acc="phone" data-on="var(--pink)"></div><div><span class="pill">Passo 6 · 3 min</span><h2>Conecte o WhatsApp</h2></div><div class="shape-bg" data-shape="teardrop"></div></div>
+      <div class="stephead"><div class="glyph" data-bot="teardrop" data-acc="phone" data-on="var(--pink)"></div><div><span class="pill">Passo 4 · 3 min</span><h2>Conecte o WhatsApp</h2></div><div class="shape-bg" data-shape="teardrop"></div></div>
       <div class="stepbody">
         <p>O seu bot abre o WhatsApp Web no computador dele, como mais um aparelho seu. Esse computador fica no seu espaço <b>Personal</b>, que só você acessa. Faça isso só no Personal, nunca num espaço do time.</p>
         <h4><span class="num">1</span>Peça ao bot para abrir o WhatsApp Web</h4>
@@ -487,7 +474,7 @@ footer a { color: var(--night-muted); }
     </section>
 
     <section class="step view" id="teste" style="--c:var(--salmon)">
-      <div class="stephead"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><div><span class="pill">Passo 7 · 1 min</span><h2>Teste com o seu bot</h2></div><div class="shape-bg" data-shape="cloud"></div></div>
+      <div class="stephead"><div class="glyph" data-bot="cloud" data-acc="party" data-on="var(--salmon)"></div><div><span class="pill">Passo 5 · 1 min</span><h2>Teste com o seu bot</h2></div><div class="shape-bg" data-shape="cloud"></div></div>
       <div class="stepbody">
         <p>Abra o chat do seu bot e mande, por exemplo:</p>
         <div class="copy"><span>Quantos e-mails não lidos eu tenho, qual é o meu próximo compromisso, qual foi o último arquivo que editei no Drive e três canais do Slack do LAB1095?</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
@@ -512,7 +499,7 @@ footer a { color: var(--night-muted); }
       <div class="stepbody">
         <p>Skills ensinam o bot a fazer um tipo de trabalho do jeito da LAB1095. Você pode adicionar quantas quiser, a qualquer momento:</p>
         <ul>
-          <li>Clique na sua foto, no canto inferior esquerdo, e escolha <b>Skills</b>.</li>
+          <li>Abra as <a href="https://agents.lab1095.dev/app?skills" target="_blank" rel="noopener">Skills</a> (ou clique na sua foto, no canto inferior esquerdo, e escolha <b>Skills</b>).</li>
           <li>Em <b>Browse</b>, busque pelo nome da skill.</li>
           <li>Clique em <b>Add</b>.</li>
         </ul>
@@ -526,8 +513,8 @@ footer a { color: var(--night-muted); }
     <div class="faqwrap"></div>
     <div class="faqhead" id="ajuda"><div class="glyph" data-bot="squircle" data-fill="var(--stone)" data-eyes="var(--ink)"></div><h2>Se algo der errado</h2></div>
     <div class="faq">
-      <details><summary>O bot diz que não tem acesso ao Gmail, Agenda, Drive ou Slack.</summary><p>Faltou o passo 5: em <b>Manage MCP servers</b>, troque <b>No bots</b> por <b>All bots</b> nos quatro apps.</p></details>
-      <details><summary>O bot usa os apps, mas não segue as instruções da LAB1095.</summary><p>Faltou o <b>Add skills</b>. Abra <b>Connect apps</b> → <b>connected</b> → <b>LAB1095 Workspace</b> e clique em <b>Add skills</b>.</p></details>
+      <details><summary>O bot diz que não tem acesso ao Gmail, Agenda, Drive ou Slack.</summary><p>Abra o <a href="https://agents.lab1095.dev/app?mcp" target="_blank" rel="noopener">Manage MCP servers</a> e confira se os quatro apps estão em <b>All bots</b>. Se algum estiver em <b>No bots</b>, troque para <b>All bots</b>.</p></details>
+      <details><summary>O bot usa os apps, mas não segue as instruções da LAB1095.</summary><p>Faltou o <b>Add skills</b>. Abra o <a href="https://agents.lab1095.dev/app?integrations" target="_blank" rel="noopener">Connect apps</a> → <b>connected</b> → <b>LAB1095 Workspace</b> e clique em <b>Add skills</b>.</p></details>
       <details><summary>Não acho o LAB1095 Workspace na busca.</summary><p>Confira se você está em <code>agents.lab1095.dev</code>, e não no rakazo.com, e digite só <code>LAB1095</code>. Se aparecer <b>Added</b>, ele já está instalado: clique no nome para abrir.</p></details>
       <details><summary>Aparece Reconnect em algum app.</summary><p>A conexão expirou. Abra <b>Connect apps</b> → <b>connected</b> → <b>LAB1095 Workspace</b> e clique em <b>Reconnect</b> na linha do app.</p></details>
       <details><summary>O Google mostra erro ou pede outra conta.</summary><p>Use sempre a sua conta <b>@lab1095.com.br</b>. Contas pessoais não funcionam.</p></details>
