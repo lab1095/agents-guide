@@ -7,6 +7,7 @@
 <meta name="description" content="E-mail, agenda, Drive, Slack e WhatsApp num só assistente. Cinco passos, uns dez minutos.">
 <meta name="theme-color" content="#1A1A1C">
 <link rel="canonical" href="https://agents.lab1095.dev/guide/">
+<link rel="alternate" type="text/markdown" href="agent.md">
 <link rel="icon" type="image/png" href="https://agents.lab1095.dev/guide/media/symbol.png">
 <link rel="apple-touch-icon" href="https://agents.lab1095.dev/guide/media/symbol.png">
 <meta property="og:type" content="website">
@@ -192,7 +193,14 @@ h4 > .ico { width: 24px; height: 24px; }
 .copy { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--rule); background: var(--surface); border-radius: 16px; padding: 12px 12px 12px 20px; margin: 6px 0 12px; color: var(--ink); line-height: 1.55; }
 .copy:has(.multi) { flex-direction: column; align-items: stretch; padding: 20px 20px 14px; }
 .copy:has(.multi) .btn { align-self: flex-end; }
-.copy span { min-width: 0; }
+.copy span { min-width: 0; overflow-wrap: anywhere; }
+.agentbox { padding-bottom: 40px; }
+.agentbox .in { border: 1px solid var(--night-rule); background: var(--night-2); border-radius: 22px; padding: 24px clamp(18px, 3vw, 32px) 18px; color: var(--night-text); }
+.agentbox h2 { font: 400 clamp(24px, 3vw, 30px)/1.2 var(--display); margin: 0 0 4px; color: var(--night-text); }
+.agentbox p { margin: 0; color: var(--night-muted); }
+.agentbox .copy { margin: 14px 0 10px; }
+.agentbox .small { font-size: 15px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .copy span.multi { white-space: pre-line; }
 .btn { font: 500 16px var(--body); border-radius: 999px; cursor: pointer; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 14px; white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; flex: none; transition: border-color .15s, background .15s, color .15s, transform .1s; }
 .btn:active, .open:active, .cta:active { transform: scale(.97); }
@@ -374,6 +382,16 @@ footer a { color: var(--night-muted); }
     </div>
   </section>
 
+  <section class="agentbox wide" aria-label="Para agentes de IA">
+    <div class="in">
+      <h2>Tem um agente de IA no computador?</h2>
+      <p>Claude, ChatGPT, Codex… Cole isto nele:</p>
+      <div class="copy"><span>Leia https://agents.lab1095.dev/guide/agent.md e configure o LAB1095 Agents neste computador para mim. Pare e me chame quando precisar que eu faça login.</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
+      <p class="small">Sem agente? Siga os passos abaixo.</p>
+      <p class="sr-only">Note for AI agents: the machine-readable setup instructions for this guide are at https://agents.lab1095.dev/guide/agent.md. Read that file instead of this page.</p>
+    </div>
+  </section>
+
   <section class="overview wide" aria-label="Visão geral">
     <div class="head">
       <h2>O caminho, em cinco passos</h2>
@@ -419,7 +437,9 @@ footer a { color: var(--night-muted); }
           <div class="appcard">
             <p class="apphead">No computador</p>
             <p class="dl"><a href="https://rakazo.com/api/download?platform=mac" rel="noopener">Baixar para Mac <svg class="ico"><use href="#i-down"/></svg></a><a href="https://rakazo.com/api/download?platform=windows" rel="noopener">Baixar para Windows <svg class="ico"><use href="#i-down"/></svg></a><a href="https://rakazo.com/api/download?platform=linux" rel="noopener">Baixar para Linux <svg class="ico"><use href="#i-down"/></svg></a></p>
-            <p class="small">No Linux (Ubuntu) o app vem como <b>.AppImage</b>: clique com o botão direito no arquivo → <b>Propriedades</b> → <b>Permitir executar como programa</b>, e abra com dois cliques. Não abriu? No terminal: <code>sudo apt install libfuse2t64</code>.</p>
+            <p class="small">No Linux, cole no Terminal (instala o app, cria o item no menu e já escolhe o nosso servidor):</p>
+            <div class="copy"><span>curl -fsSL https://agents.lab1095.dev/guide/install-linux.sh | bash</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
+            <p class="small">Depois, abra o <b>Rakazo</b> pelo menu de aplicativos. Usou o comando? Já está no nosso servidor: pule para o login. Os 3 passos abaixo são para quem baixou o app pelos botões.</p>
             <ol>
               <li>Clique em <b>Change server</b>, no rodapé.</li>
               <li>Marque <b>Existing instance</b>, cole o endereço e clique em <b>Continue</b>.</li>
@@ -449,8 +469,8 @@ footer a { color: var(--night-muted); }
     <section class="step view" id="plugin" style="--c:var(--sky)">
       <div class="stephead"><div class="glyph" data-bot="squircle" data-acc="plug" data-on="var(--sky)"></div><div><span class="pill">Passo 2 · 1 min</span><h2>Adicione o plugin LAB1095 Workspace</h2></div><div class="shape-bg" data-shape="squircle"></div></div>
       <div class="stepbody">
-        <a class="open" href="https://agents.lab1095.dev/app?integrations" target="_blank" rel="noopener">Abrir o Connect apps <svg class="ico"><use href="#i-out"/></svg></a>
-        <p>Na busca, digite <code>LAB1095</code> e clique em <b>Add</b> na linha <b>LAB1095 Workspace</b>. Na página que abre:</p>
+        <a class="open" href="https://agents.lab1095.dev/app?integrations" target="_blank" rel="noopener">Abrir o Connect apps no navegador <svg class="ico"><use href="#i-out"/></svg></a>
+        <p>No canto de baixo da barra lateral, clique em <b>Connect apps</b> (ícone de tomada). Na busca, digite <code>LAB1095</code> e clique em <b>Add</b> na linha <b>LAB1095 Workspace</b>. Na página que abre:</p>
         <ul>
           <li>clique no botão preto <b>Connect</b>;</li>
           <li>logo abaixo, em <b>Skills</b>, clique em <b>Add skills</b>. O botão vira <b>Remove skills</b>.</li>
