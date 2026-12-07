@@ -175,6 +175,9 @@ h4 .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink);
 .pair .media { margin: 0; }
 .appcard { border: 1px solid var(--rule); border-radius: 18px; background: var(--surface); padding: 18px 20px 6px; }
 .appcard .apphead { font-weight: 600; margin: 0 0 10px; }
+.appcard .dl { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.appcard .dl a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 16px; }
+.appcard .dl a:hover { opacity: .85; } .appcard .dl .ico { width: 16px; height: 16px; }
 .appcard ol { padding-left: 20px; margin: 0 0 12px; } .appcard li { margin-bottom: 8px; }
 .appcard .small, .stepbody .small { font-size: 15px; color: var(--muted); }
 .pair.apps { grid-template-columns: 1fr; }
@@ -415,6 +418,7 @@ footer a { color: var(--night-muted); }
         <div class="pair apps">
           <div class="appcard">
             <p class="apphead">No computador</p>
+            <p class="dl"><a href="https://rakazo.com/api/download?platform=mac" rel="noopener">Baixar para Mac <svg class="ico"><use href="#i-down"/></svg></a><a href="https://rakazo.com/api/download?platform=windows" rel="noopener">Baixar para Windows <svg class="ico"><use href="#i-down"/></svg></a></p>
             <ol>
               <li>Clique em <b>Change server</b>, no rodapé.</li>
               <li>Marque <b>Existing instance</b>, cole o endereço e clique em <b>Continue</b>.</li>
@@ -424,6 +428,7 @@ footer a { color: var(--night-muted); }
           </div>
           <div class="appcard">
             <p class="apphead">No celular</p>
+            <p class="dl"><a href="https://apps.apple.com/app/rakazo/id6801531099" target="_blank" rel="noopener">App Store (iPhone) <svg class="ico"><use href="#i-out"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.rakazo.app" target="_blank" rel="noopener">Google Play (Android) <svg class="ico"><use href="#i-out"/></svg></a></p>
             <ol>
               <li>Toque em <b>Use a custom server</b>, no rodapé.</li>
               <li>Cole o endereço e toque em <b>Save</b>.</li>
