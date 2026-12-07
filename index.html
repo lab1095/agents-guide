@@ -177,6 +177,13 @@ h4 .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink);
 .appcard .apphead { font-weight: 600; margin: 0 0 10px; }
 .appcard ol { padding-left: 20px; margin: 0 0 12px; } .appcard li { margin-bottom: 8px; }
 .appcard .small { font-size: 15px; color: var(--muted); }
+.pair.apps { grid-template-columns: 1fr; }
+.appcard .media.clip { margin: 4px 0 18px; }
+.appcard .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 18px; padding: 0; list-style: none; }
+.appcard .phones li { margin: 0; text-align: center; }
+.appcard .phones img { width: 100%; display: block; }
+.appcard .phones .cap { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.appcard .phones .cap b { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: #7C4DE6; color: #fff; font-size: 13px; }
 h4 > .ico { width: 24px; height: 24px; }
 
 .copy { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--rule); background: var(--surface); border-radius: 16px; padding: 12px 12px 12px 20px; margin: 6px 0 12px; color: var(--ink); line-height: 1.55; }
@@ -286,6 +293,8 @@ footer a { color: var(--night-muted); }
   .stephead h2 { font-size: 34px; }
   .overview h2 { font-size: 42px; }
   .pair { grid-template-columns: 1fr; }
+  .appcard .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-right: -8px; padding-bottom: 6px; }
+  .appcard .phones li { flex: 0 0 62%; scroll-snap-align: center; }
   .stephead .shape-bg { width: 130px; height: 130px; right: -30px; bottom: -48px; opacity: .1; }
   .view { scroll-margin-top: 96px; }
   .copy { flex-direction: column; align-items: stretch; padding: 16px 16px 12px; }
@@ -421,6 +430,7 @@ footer a { color: var(--night-muted); }
               <li>Em <b>Server address</b>, cole o endereço.</li>
               <li>Clique em <b>Continue</b> e entre com o Google.</li>
             </ol>
+            <figure class="media clip"><video muted loop playsinline preload="none" poster="media/v-app-desktop.jpg" aria-label="Vídeo: na tela Welcome to Rakazo, marcar Existing instance, colar o endereço do servidor e clicar em Continue"><source src="media/v-app-desktop.mp4" type="video/mp4"></video></figure>
             <p class="small">Já entrou no Rakazo Cloud? No menu do app, clique em <b>Change Rakazo Server…</b> e faça o passo 1.</p>
           </div>
           <div class="appcard">
@@ -429,6 +439,11 @@ footer a { color: var(--night-muted); }
               <li>Na tela de login, antes de digitar nada, toque em <b>Use a custom server</b>, o texto cinza no rodapé.</li>
               <li>Em <b>Server</b>, apague o que estiver lá e cole o endereço. Toque em <b>Save</b>.</li>
               <li>Confira no rodapé: <b>Custom server agents.lab1095.dev</b>. Só então entre com o Google.</li>
+            </ol>
+            <ol class="phones" aria-label="As três telas do celular, em ordem">
+              <li><img src="media/m-phone-1.png" alt="Tela de login do app com o texto cinza Use a custom server destacado no rodapé"><span class="cap"><b>1</b>Use a custom server</span></li>
+              <li><img src="media/m-phone-2.png" alt="Tela Server com o endereço https://agents.lab1095.dev e o botão Save destacado"><span class="cap"><b>2</b>Cole e toque em Save</span></li>
+              <li><img src="media/m-phone-3.png" alt="Tela de login com o rodapé Custom server agents.lab1095.dev e um check"><span class="cap"><b>3</b>Confira o rodapé</span></li>
             </ol>
           </div>
         </div>
