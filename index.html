@@ -173,6 +173,11 @@ h4 .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink);
 .media.sm { max-width: 340px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; align-items: start; }
 .pair .media { margin: 0; }
+.appcard { border: 1px solid var(--rule); border-radius: 18px; background: var(--surface); padding: 18px 20px 6px; }
+.appcard .apphead { font-weight: 600; margin: 0 0 10px; }
+.appcard ol { padding-left: 20px; margin: 0 0 12px; } .appcard li { margin-bottom: 8px; }
+.appcard .small { font-size: 15px; color: var(--muted); }
+h4 > .ico { width: 24px; height: 24px; }
 
 .copy { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--rule); background: var(--surface); border-radius: 16px; padding: 12px 12px 12px 20px; margin: 6px 0 12px; color: var(--ink); line-height: 1.55; }
 .copy:has(.multi) { flex-direction: column; align-items: stretch; padding: 20px 20px 14px; }
@@ -395,7 +400,7 @@ footer a { color: var(--night-muted); }
         <div class="note">
           <svg class="ico"><use href="#i-info"/></svg>
           <div>
-            <p><b>Use só <code>agents.lab1095.dev</code>, no navegador.</b> O site rakazo.com e o app do Rakazo abrem o Rakazo Cloud, outro serviço, sem o seu bot e sem as conexões da LAB1095.</p>
+            <p><b>O endereço é sempre <code>agents.lab1095.dev</code>.</b> O site rakazo.com e o app do Rakazo, se você não mudar o servidor, abrem o Rakazo Cloud: outro serviço, sem o seu bot e sem as conexões da LAB1095.</p>
             <p>As telas do Rakazo estão em inglês. Os botões aparecem aqui em <b>negrito</b>, exatamente como na tela.</p>
           </div>
         </div>
@@ -405,16 +410,38 @@ footer a { color: var(--night-muted); }
           <figure class="media"><img src="media/login-google.png" alt="Login do Google"></figure>
         </div>
         <div class="warn"><svg class="ico"><use href="#i-alert"/></svg><div><b>Não clique em Create account</b> na tela do Google. Ele cria uma conta Google nova, não a do LAB1095 Agents.</div></div>
+        <h4><svg class="ico"><use href="#i-phone"/></svg>Vai usar o app no computador ou no celular?</h4>
+        <div class="warn"><svg class="ico"><use href="#i-alert"/></svg><div><b>Troque o servidor antes de entrar.</b> O app do Rakazo abre no Rakazo Cloud, que vem escolhido. Se você entrar assim, cai numa conta vazia, sem o seu bot. Use este endereço:</div></div>
+        <div class="copy"><span>https://agents.lab1095.dev</span><button class="btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>Copiar</button></div>
+        <div class="pair apps">
+          <div class="appcard">
+            <p class="apphead">Computador (Mac e Windows)</p>
+            <ol>
+              <li>Na primeira tela, <b>Welcome to Rakazo</b>, marque <b>Existing instance</b>. Não deixe em <b>Rakazo Cloud</b>.</li>
+              <li>Em <b>Server address</b>, cole o endereço.</li>
+              <li>Clique em <b>Continue</b> e entre com o Google.</li>
+            </ol>
+            <p class="small">Já entrou no Rakazo Cloud? No menu do app, clique em <b>Change Rakazo Server…</b> e faça o passo 1.</p>
+          </div>
+          <div class="appcard">
+            <p class="apphead">Celular (iPhone e Android)</p>
+            <ol>
+              <li>Na tela de login, antes de digitar nada, toque em <b>Use a custom server</b>, o texto cinza no rodapé.</li>
+              <li>Em <b>Server</b>, apague o que estiver lá e cole o endereço. Toque em <b>Save</b>.</li>
+              <li>Confira no rodapé: <b>Custom server agents.lab1095.dev</b>. Só então entre com o Google.</li>
+            </ol>
+          </div>
+        </div>
         <details class="box">
-          <summary><svg class="ico"><use href="#i-phone"/></svg>Quer abrir como um app? <span class="pill">Opcional</span></summary>
+          <summary><svg class="ico"><use href="#i-phone"/></svg>Prefere sem instalar nada? <span class="pill">Opcional</span></summary>
           <div class="inner">
+            <p>Abra <code>agents.lab1095.dev</code> e salve como app. Ele já abre no servidor certo.</p>
             <ul>
               <li><b>Chrome:</b> clique no ícone de instalar no fim da barra de endereço.</li>
               <li><b>Safari no Mac:</b> Arquivo → Adicionar ao Dock.</li>
               <li><b>iPhone:</b> Compartilhar → Adicionar à Tela de Início.</li>
               <li><b>Android:</b> ⋮ → Adicionar à tela inicial.</li>
             </ul>
-            <p>Prefere o app Rakazo da loja? Na tela de login, toque em <b>Use a custom server</b> e digite <code>https://agents.lab1095.dev</code> antes de entrar.</p>
           </div>
         </details>
         <div class="stepnav"><button class="btn back" type="button" data-back><svg class="ico"><use href="#i-left"/></svg>Voltar</button><button class="btn done" type="button" data-done="conta" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12"><use href="#i-check"/></svg></span><span class="t1">Feito, próximo passo</span><span class="t2">Próximo passo</span><svg class="ico go"><use href="#i-right"/></svg></button></div><button class="undo" type="button" data-undo="conta" hidden>Desmarcar este passo</button>
@@ -556,6 +583,7 @@ Regras: nunca envie, encaminhe, responda ou apague nada sem o meu OK. No WhatsAp
     <div class="faqwrap"></div>
     <div class="faqhead" id="ajuda"><div class="glyph" data-bot="squircle" data-fill="var(--stone)" data-eyes="var(--ink)"></div><h2>Se algo der errado</h2></div>
     <div class="faq">
+      <details><summary>Entrei pelo app e não vejo o meu bot.</summary><p>O app está no servidor errado (Rakazo Cloud). Saia da conta e troque o servidor para <code>https://agents.lab1095.dev</code>. No computador: menu do app → <b>Change Rakazo Server…</b> → <b>Existing instance</b>. No celular: na tela de login, <b>Use a custom server</b>. Veja o passo 1.</p></details>
       <details><summary>O bot diz que não tem acesso ao Gmail, Agenda, Drive ou Slack.</summary><p>Abra o <a href="https://agents.lab1095.dev/app?mcp" target="_blank" rel="noopener">Manage MCP servers</a> e confira se os quatro apps estão em <b>All bots</b>. Se algum estiver em <b>No bots</b>, troque para <b>All bots</b>.</p></details>
       <details><summary>O bot usa os apps, mas não segue as instruções da LAB1095.</summary><p>Faltou o <b>Add skills</b>. Abra o <a href="https://agents.lab1095.dev/app?integrations" target="_blank" rel="noopener">Connect apps</a> → <b>connected</b> → <b>LAB1095 Workspace</b> e clique em <b>Add skills</b>.</p></details>
       <details><summary>Não acho o LAB1095 Workspace na busca.</summary><p>Confira se você está em <code>agents.lab1095.dev</code>, e não no rakazo.com, e digite só <code>LAB1095</code>. Se aparecer <b>Added</b>, ele já está instalado: clique no nome para abrir.</p></details>
